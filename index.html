@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAICATH - Gomitas Enchiladas | Deliciosas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            background: #f5f5f5;
+        }
+
+        :root {
+            --primary-color: #c41e3a;
+            --secondary-color: #22a233;
+            --accent-color: #ffc400;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --border-color: #e0e0e0;
+        }
+
+        .app {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        .header {
+            background: #c41e3a;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .nav-link:hover {
+            opacity: 0.8;
+        }
+
+        .cart-link {
+            background: #22a233;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* MAIN */
+        .main-content {
+            flex: 1;
+            padding: 40px 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HERO */
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, #c41e3a, #22a233);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+
+        .hero-logo {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* PRODUCTS */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            background: linear-gradient(135deg, #c41e3a, #ffc400);
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+
+        .description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #c41e3a;
+        }
+
+        .btn-add {
+            background: #c41e3a;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-add:hover {
+            background: #9d1729;
+        }
+
+        /* CART PAGE */
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .cart-empty p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .cart-items {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-table thead {
+            background: #f5f5f5;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .cart-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .cart-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn-remove {
+            background: #ffebee;
+            color: #c41e3a;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-remove:hover {
+            background: #ffcdd2;
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin-left: auto;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0 0;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #c41e3a;
+        }
+
+        .cart-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        /* CHECKOUT */
+        .checkout-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .checkout-form {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c41e3a;
+            box-shadow: 0 0 0 2px rgba(196, 30, 58, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .checkout-summary {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .checkout-summary h2 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .summary-items {
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .summary-item-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+
+        .summary-breakdown {
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* BUTTONS */
+        .btn-primary {
+            background: #c41e3a;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            background: #9d1729;
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: var(--text-primary);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: #bdbdbd;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* FOOTER */
+        .footer {
+            background: #2d2d2d;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #22a233;
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .whatsapp-link {
+            color: #25d366;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        .whatsapp-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .checkout-content {
+                grid-template-columns: 1fr;
+            }
+
+            .checkout-summary {
+                order: -1;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .cart-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .header-content {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo" onclick="showPage('home')">
+                    🌶️ JAICATH
+                </div>
+                <nav class="nav">
+                    <a class="nav-link" onclick="showPage('home')">Inicio</a>
+                    <button class="cart-link" onclick="showPage('cart')">
+                        🛒 Carrito (<span id="cartCount">0</span>)
+                    </button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- MAIN -->
+        <main class="main-content">
+            <div class="container">
+                <!-- HOME PAGE -->
+                <div id="home" class="page active">
+                    <div class="hero">
+                        <img src="taicath-logo.png" alt="JAICATH Logo" class="hero-logo" style="max-width: 400px; width: 100%; height: auto; margin-bottom: 20px;">
+                        <p class="hero-subtitle">Gomitas enchiladas deliciosas hechas con amor</p>
+                    </div>
+
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-image">🌶️</div>
+                            <div class="product-info">
+                                <h3>Gomitas enchiladas</h3>
+                                <p class="description">Deliciosas gomitas enchiladas con salsa roja casera</p>
+                                <div class="product-footer">
+                                    <span class="price">$5.000</span>
+                                    <button class="btn-add" onclick="addToCart(1, 'Gomitas enchiladas', 5000)">
+                                        Agregar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">🌶️</div>
+                            <div class="product-info">
+                                <h3>Gomitas enchiladas furgo</h3>
+                                <p class="description">Gomitas enchiladas con salsa verde fresca</p>
+                                <div class="product-footer">
+                                    <span class="price">$5.000</span>
+                                    <button class="btn-add" onclick="addToCart(2, 'Gomitas enchiladas furgo', 5000)">
+                                        Agregar
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CART PAGE -->
+                <div id="cart" class="page">
+                    <h1 style="margin-bottom: 30px;">Mi Carrito</h1>
+
+                    <div id="cartEmpty" class="cart-empty" style="display: none;">
+                        <h2>Tu carrito está vacío</h2>
+                        <p>Agrega productos para empezar a comprar</p>
+                        <button class="btn-primary" onclick="showPage('home')">Volver al catálogo</button>
+                    </div>
+
+                    <div id="cartContent" style="display: none;">
+                        <div class="cart-items">
+                            <table class="cart-table">
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Precio</th>
+                                        <th>Cantidad</th>
+                                        <th>Subtotal</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cartTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="cart-summary">
+                            <div class="summary-item">
+                                <span>Subtotal:</span>
+                                <span>$<span id="subtotal">0</span></span>
+                            </div>
+                            <div class="summary-item">
+                                <span>Domicilio:</span>
+                                <span>$4.000</span>
+                            </div>
+                            <div class="summary-total">
+                                <span>Total:</span>
+                                <span>$<span id="cartTotal">0</span></span>
+                            </div>
+                        </div>
+
+                        <div class="cart-actions">
+                            <button class="btn-secondary" onclick="clearCart()">Vaciar carrito</button>
+                            <button class="btn-primary" onclick="showPage('checkout')">Proceder al pago</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHECKOUT PAGE -->
+                <div id="checkout" class="page">
+                    <h1 style="margin-bottom: 30px;">Pago</h1>
+
+                    <div id="checkoutEmpty" class="cart-empty" style="display: none;">
+                        <h2>No hay productos en el carrito</h2>
+                        <button class="btn-primary" onclick="showPage('home')">Volver a comprar</button>
+                    </div>
+
+                    <div id="checkoutContent" style="display: none;">
+                        <div class="checkout-content">
+                            <div class="checkout-form">
+                                <form onsubmit="submitOrder(event)">
+                                    <div class="form-group">
+                                        <label for="name">Nombre Completo</label>
+                                        <input type="text" id="name" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="email">Email</label>
+                                        <input type="email" id="email" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="phone">Teléfono / WhatsApp</label>
+                                        <input type="tel" id="phone" required placeholder="+573218319086">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="address">Dirección de Entrega</label>
+                                        <textarea id="address" rows="4" required></textarea>
+                                    </div>
+
+                                    <button type="submit" class="btn-primary btn-full">Confirmar Pedido</button>
+                                </form>
+                            </div>
+
+                            <div class="checkout-summary">
+                                <h2>Resumen del Pedido</h2>
+                                <div class="summary-items">
+                                    <div id="checkoutItems"></div>
+                                </div>
+                                <div class="summary-breakdown">
+                                    <div class="breakdown-item">
+                                        <span>Subtotal:</span>
+                                        <span>$<span id="checkoutSubtotal">0</span></span>
+                                    </div>
+                                    <div class="breakdown-item">
+                                        <span>Domicilio:</span>
+                                        <span>$4.000</span>
+                                    </div>
+                                </div>
+                                <div class="summary-total">
+                                    <strong>Total:</strong>
+                                    <strong>$<span id="checkoutTotal">0</span></strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>JAICATH</h3>
+                    <p>Gomitas enchiladas deliciosas hechas con amor</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>📧 info@jaicath.com</p>
+                    <a href="https://wa.me/573218319086" target="_blank" class="whatsapp-link">
+                        💬 WhatsApp
+                    </a>
+                </div>
+                <div class="footer-section">
+                    <p>&copy; 2024 JAICATH - Gomitas Enchiladas. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let cart = [];
+        const DELIVERY_COST = 4000;
+
+        function addToCart(id, name, price) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id, name, price, quantity: 1 });
+            }
+            updateCart();
+            alert('¡Producto agregado al carrito!');
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+
+        function updateCart() {
+            document.getElementById('cartCount').textContent = cart.length;
+            updateCartPage();
+            updateCheckoutPage();
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCart();
+            showPage('home');
+        }
+
+        function updateCartPage() {
+            const tableBody = document.getElementById('cartTableBody');
+            const empty = document.getElementById('cartEmpty');
+            const content = document.getElementById('cartContent');
+
+            if (cart.length === 0) {
+                empty.style.display = 'block';
+                content.style.display = 'none';
+                tableBody.innerHTML = '';
+                return;
+            }
+
+            empty.style.display = 'none';
+            content.style.display = 'block';
+
+            let html = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                html += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>$${item.price.toLocaleString()}</td>
+                        <td>${item.quantity}</td>
+                        <td>$${itemTotal.toLocaleString()}</td>
+                        <td><button class="btn-remove" onclick="removeFromCart(${item.id})">✕</button></td>
+                    </tr>
+                `;
+            });
+
+            tableBody.innerHTML = html;
+
+            const total = subtotal + DELIVERY_COST;
+            document.getElementById('subtotal').textContent = subtotal.toLocaleString();
+            document.getElementById('cartTotal').textContent = total.toLocaleString();
+        }
+
+        function updateCheckoutPage() {
+            const empty = document.getElementById('checkoutEmpty');
+            const content = document.getElementById('checkoutContent');
+
+            if (cart.length === 0) {
+                empty.style.display = 'block';
+                content.style.display = 'none';
+                return;
+            }
+
+            empty.style.display = 'none';
+            content.style.display = 'block';
+
+            let html = '';
+            let subtotal = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                html += `
+                    <div class="summary-item-row">
+                        <span>${item.name} x${item.quantity}</span>
+                        <span>$${itemTotal.toLocaleString()}</span>
+                    </div>
+                `;
+            });
+
+            document.getElementById('checkoutItems').innerHTML = html;
+
+            const total = subtotal + DELIVERY_COST;
+            document.getElementById('checkoutSubtotal').textContent = subtotal.toLocaleString();
+            document.getElementById('checkoutTotal').textContent = total.toLocaleString();
+        }
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.getElementById(pageName).classList.add('active');
+        }
+
+        function submitOrder(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+
+            let subtotal = 0;
+            let items = [];
+            cart.forEach(item => {
+                subtotal += item.price * item.quantity;
+                items.push(`${item.name} x${item.quantity}`);
+            });
+
+            const total = subtotal + DELIVERY_COST;
+
+            const message = `Hola, me gustaría confirmar mi pedido:\n\n${items.join('\n')}\n\nSubtotal: $${subtotal.toLocaleString()}\nDomicilio: $${DELIVERY_COST.toLocaleString()}\nTotal: $${total.toLocaleString()}\n\nNombre: ${name}\nEmail: ${email}\nDirección: ${address}`;
+
+            const whatsappUrl = `https://wa.me/573218319086?text=${encodeURIComponent(message)}`;
+
+            alert('¡Orden creada! Serás redirigido a WhatsApp para confirmar.');
+            window.open(whatsappUrl, '_blank');
+
+            // Limpiar carrito y regresar a inicio
+            cart = [];
+            updateCart();
+            showPage('home');
+
+            // Limpiar formulario
+            document.querySelector('form').reset();
+        }
+
+        // Inicializar
+        updateCart();
+    </script>
+</body>
+</html>
